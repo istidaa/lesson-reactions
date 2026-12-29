@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة الدرس — أنواع التفاعلات الكيميائية</title>
+<style>
+  :root{--ink:#101a2e;--grey:#5d6b83;--line:#e3e9f5;--blue:#1f6feb;--green:#16a34a;--orange:#f97316;--violet:#7c3aed;--teal:#0d9488;--red:#dc2626;
+    --shadow:0 18px 40px -20px rgba(20,38,80,.4)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif;color:var(--ink);background:#f6f9ff;-webkit-font-smoothing:antialiased}
+  .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top .in{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .brand{display:flex;flex-direction:column;gap:1px}
+  .brand .sup{font-size:11.5px;color:var(--grey)}
+  .brand .name{font-size:15px;font-weight:800}
+  .brand .rule{height:3px;width:80px;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--teal));margin-top:5px}
+  .prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--grey);font-weight:700}
+  .pbar{width:180px;height:9px;border-radius:9px;background:#e6edf9;overflow:hidden}
+  .pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));transition:width .4s ease}
+  .layout{max-width:1180px;margin:0 auto;padding:20px 18px 70px;display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}}
+  aside{position:sticky;top:76px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
+  @media(max-width:900px){aside{position:static}}
+  aside a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:700;
+    padding:10px 12px;border-radius:12px;margin-bottom:4px}
+  aside a:hover{background:#f2f7ff}
+  aside a.on{background:linear-gradient(135deg,#eef4ff,#e9f7f2);color:#17429b}
+  aside a .n{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12px;color:#fff;font-weight:900;flex:0 0 auto}
+  aside a.done .n::after{content:"✓"}
+  main{display:grid;gap:18px}
+  section{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 24px;box-shadow:var(--shadow);scroll-margin-top:80px}
+  .kicker{display:inline-block;font-size:12.5px;font-weight:800;color:var(--blue);background:#eef4ff;border-radius:999px;padding:5px 12px;margin-bottom:10px}
+  h1{font-size:clamp(24px,3.2vw,34px);margin:6px 0 10px;font-weight:900;line-height:1.3}
+  h2{font-size:21px;margin:0 0 12px;font-weight:900}
+  h3{font-size:16.5px;margin:0 0 6px}
+  p{color:var(--grey);font-size:15.5px;line-height:1.95;margin:0 0 12px}
+  .hero{background:linear-gradient(160deg,#f7fbff,#eef7f4)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+  .box{border:1px solid var(--line);border-radius:18px;padding:16px;background:#fff}
+  .box .t{font-size:13px;font-weight:800;color:var(--grey);margin-bottom:6px}
+  .ladder{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .lvl{flex:1 1 120px;border-radius:14px;padding:12px;color:#fff;font-weight:800;font-size:14px;text-align:center}
+  .type{border:1px solid var(--line);border-radius:18px;padding:16px;background:#fff}
+  .type .fm{direction:ltr;font-family:"Cambria Math",Georgia,serif;font-size:17px;font-weight:700;color:#12213d;margin:6px 0 8px}
+  .type .ex{direction:ltr;font-family:"Cambria Math",Georgia,serif;font-size:16px;color:#1f3a6b;background:#f5f9ff;border:1px dashed #cfe0ff;border-radius:12px;padding:8px 10px;text-align:center;margin-bottom:8px}
+  .type small{color:var(--grey);font-size:13.5px;line-height:1.8;display:block}
+  .type .hd{display:flex;align-items:center;gap:8px;font-weight:900;font-size:16px}
+  .type .dot{width:10px;height:10px;border-radius:50%}
+  video{width:100%;border-radius:16px;background:#0f172a}
+  .q{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:#fff}
+  .q .qt{font-weight:800;font-size:15px;margin-bottom:10px}
+  .q label{display:block;cursor:pointer;font-size:14px;padding:8px 10px;border-radius:10px;color:var(--ink)}
+  .q label:hover{background:#f4f8ff}
+  .q input{margin-inline-end:8px}
+  .btn{border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(135deg,#2563eb,#1f6feb 55%,#0d9488);
+    padding:13px 26px;border-radius:14px;box-shadow:0 14px 26px -14px rgba(31,111,235,.85)}
+  .btn.ghost{background:#fff;color:var(--blue);border:1.5px solid #cfe0ff;box-shadow:none}
+  .res{margin-top:14px;border-radius:16px;padding:16px;font-size:15px;line-height:1.9;display:none;border:1px solid}
+  .res.show{display:block}
+  .res.ok{background:#f0fdf4;border-color:#bbf7d0;color:#14532d}
+  .res.no{background:#fef2f2;border-color:#fecaca;color:#7f1d1d}
+  .series{display:flex;gap:6px;flex-wrap:wrap;direction:ltr;margin:12px 0}
+  .m{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:14px;box-shadow:0 10px 18px -14px rgba(20,38,80,.8)}
+  .song{background:linear-gradient(160deg,#fff8f0,#fff);border:1px dashed #ffd8b0;border-radius:18px;padding:16px;line-height:2.1;font-size:15px;color:#5b3a17}
+  .song b{color:#8a4b0f}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:10px;text-align:right}
+  th{background:#f6f9ff;font-weight:800;color:#17429b;font-size:13.5px}
+  td.eq{direction:ltr;font-family:"Cambria Math",Georgia,serif;font-weight:700;color:#12213d}
+  .foot{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+  .credit{text-align:center;color:var(--grey);font-size:12.5px;line-height:1.9;margin-top:26px}
+  .print-only{display:none}
+  @media print{ .top,aside,.btn,.foot{display:none!important} .layout{grid-template-columns:1fr;padding:0} section{box-shadow:none;border:0;page-break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="in">
+    <div class="brand">
+      <span class="sup">إشراف الدكتور أحمد أبو الفضل</span>
+      <span class="name">الأستاذ علي سليم محمد</span>
+      <span class="rule"></span>
+    </div>
+    <div class="prog">
+      <span>تقدمك في الدرس</span>
+      <span class="pbar"><i id="pbar"></i></span>
+      <span id="ptxt">0%</span>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside id="nav">
+    <a href="#s0" data-s="s0"><span class="n" style="background:#1f6feb">1</span> نظرة عامة</a>
+    <a href="#s1" data-s="s1"><span class="n" style="background:#2563eb">2</span> المعادلة الكيميائية</a>
+    <a href="#s2" data-s="s2"><span class="n" style="background:#7c3aed">3</span> الأنواع الستة</a>
+    <a href="#s3" data-s="s3"><span class="n" style="background:#16a34a">4</span> سلسلة النشاط</a>
+    <a href="#s4" data-s="s4"><span class="n" style="background:#f97316">5</span> المحاكاة</a>
+    <a href="#s5" data-s="s5"><span class="n" style="background:#dc2626">6</span> اختبر نفسك</a>
+    <a href="#s6" data-s="s6"><span class="n" style="background:#0d9488">7</span> الخلاصة والأخطاء</a>
+    <button class="btn ghost" style="width:100%;margin-top:10px;font-size:13.5px;padding:10px" onclick="window.print()">طباعة الدرس</button>
+  </aside>
+
+  <main>
+    <section id="s0" class="hero">
+      <span class="kicker">الدرس الأول — كيمياء</span>
+      <h1>أنواع التفاعلات الكيميائية</h1>
+      <p>في الدرس ده بنعرف إزاي نقرأ معادلة كيميائية، وإزاي نصنّف التفاعل لنوعه، وإزاي نوازن المعادلة. الهدف إنك تبص لأي معادلة وتقول نوعها في ثواني.</p>
+      <div class="grid3">
+        <div class="box"><div class="t">الصف</div><b>الثالث الإعدادي</b></div>
+        <div class="box"><div class="t">المادة</div><b>العلوم — كيمياء</b></div>
+        <div class="box"><div class="t">زمن الحصة</div><b>٤٥ دقيقة</b></div>
+      </div>
+      <h3 style="margin-top:18px">أهداف الدرس</h3>
+      <div class="grid3">
+        <div class="box"><div class="t">معرفية</div>يعرّف التفاعل والمعادلة الموزونة، ويذكر الأنواع الستة وصيغها العامة.</div>
+        <div class="box"><div class="t">مهارية</div>يوازن معادلة بسيطة، ويصنّف أي تفاعل إلى نوعه الصحيح.</div>
+        <div class="box"><div class="t">وجدانية</div>يقدّر أهمية الموازنة في الصناعة والدواء، ويلتزم بالأمان في المعمل.</div>
+      </div>
+      <h3 style="margin-top:18px">سلم الفهم — اللي بنمشي عليه</h3>
+      <div class="ladder">
+        <div class="lvl" style="background:#1f6feb">حفظ</div>
+        <div class="lvl" style="background:#0ea5e9">فهم</div>
+        <div class="lvl" style="background:#16a34a">تطبيق</div>
+        <div class="lvl" style="background:#84cc16">تحليل</div>
+        <div class="lvl" style="background:#f97316">تقويم</div>
+        <div class="lvl" style="background:#dc2626">إبداع</div>
+      </div>
+    </section>
+
+    <section id="s1">
+      <span class="kicker" style="background:#eef4ff">الأساس</span>
+      <h2>المعادلة الكيميائية والموازنة</h2>
+      <p>المعادلة الكيميائية وصف مختصر للتفاعل: المواد المتفاعلة على الشمال، والسهم في النص، والنواتج على اليمين. المعادلة الموزونة معناها إن عدد ذرات كل عنصر قبل التفاعل يساوي عددها بعده، لأن الذرات لا تفنى ولا تُستحدث.</p>
+      <div class="grid2">
+        <div class="box" style="background:#fef2f2;border-color:#fecaca"><div class="t" style="color:#b91c1c">غير موزونة</div>
+          <div style="direction:ltr;font-family:'Cambria Math',Georgia,serif;font-size:22px;font-weight:700;text-align:center;padding:10px">Mg + O₂ → MgO</div>
+          <small style="color:#7f1d1d">قبل: Mg=1، O=2 &nbsp;•&nbsp; بعد: Mg=1، O=1 ← الأكسجين مش متساوي.</small></div>
+        <div class="box" style="background:#f0fdf4;border-color:#bbf7d0"><div class="t" style="color:#15803d">موزونة</div>
+          <div style="direction:ltr;font-family:'Cambria Math',Georgia,serif;font-size:22px;font-weight:700;text-align:center;padding:10px">2Mg + O₂ → 2MgO</div>
+          <small style="color:#14532d">قبل: Mg=2، O=2 &nbsp;•&nbsp; بعد: Mg=2، O=2 ← متساوية ✓</small></div>
+      </div>
+      <p style="margin-top:12px"><b>خطوات الموازنة:</b> اكتب الصيغ الصحيحة ← عدّ الذرات في الطرفين ← اضبط المعاملات (من غير ما تغيّر الصيغ) ← أعد العدّ.</p>
+      <p><b>خد بالك:</b> المعامل بيضرب الصيغة كلها. <span style="direction:ltr;display:inline-block;font-family:'Cambria Math',Georgia,serif">2MgO</span> معناها ذرتين مغنيسيوم وذرتين أكسجين.</p>
+    </section>
+
+    <section id="s2">
+      <span class="kicker" style="background:#f3edff;color:#6d28d9">التصنيف</span>
+      <h2>الأنواع الستة</h2>
+      <div class="grid2" id="types"></div>
+    </section>
+
+    <section id="s3">
+      <span class="kicker" style="background:#eafaf1;color:#15803d">أداة الحفظ</span>
+      <h2>سلسلة النشاط الكيميائي</h2>
+      <p>من الأعلى نشاطًا (يمين) إلى الأقل نشاطًا (يسار). الفلز الأعلى نشاطًا فقط هو اللي يقدر يحل محل الأقل في محلول ملحه.</p>
+      <div class="series" id="series"></div>
+      <div class="grid2">
+        <div class="box"><div class="t">القاعدة في سطر</div><b>الفلز الأعلى نشاطًا يحل محل الأقل.</b>
+          <div style="margin-top:10px;direction:ltr;font-family:'Cambria Math',Georgia,serif;font-size:15px;line-height:2">
+            Zn + CuSO₄ → ZnSO₄ + Cu ✓<br><span style="color:#dc2626">Cu + ZnSO₄ → لا يحدث ✗</span></div></div>
+        <div class="box" style="background:linear-gradient(160deg,#fffaf3,#fff);border-color:#ffe0bd">
+          <div class="t">أغنية السلسلة</div>
+          <div class="song">
+            <b>بابا صبر لماما برضه كمان مره</b><br>
+            المشكلة خلصت حلها قصد راحتهم<br>
+            هدوء نحّى زعلهم<br>
+            <b>فضة بلاتين ذهبهم</b><br>
+            <span style="font-size:13px">كل أول حرف = فلز بالترتيب</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="s4">
+      <span class="kicker" style="background:#fff4e8;color:#c2410c">شوف بعينك</span>
+      <h2>المحاكاة: احتراق المغنيسيوم</h2>
+      <p>تابع الفيديو وربطه بالدرس: المتفاعلات، كسر الرابطة، تكوين الرابطة، الطاقة، ثم المعادلة الموزونة.</p>
+      <video controls preload="metadata" poster="./poster.png">
+        <source src="./reactions.mp4" type="video/mp4">
+      </video>
+      <div class="grid3" style="margin-top:14px">
+        <div class="box"><div class="t">النوع</div><b>اتحاد</b></div>
+        <div class="box"><div class="t">الطاقة</div><b>طارد للحرارة</b></div>
+        <div class="box"><div class="t">المعادلة</div><b style="direction:ltr;display:inline-block">2Mg + O₂ → 2MgO</b></div>
+      </div>
+    </section>
+
+    <section id="s5">
+      <span class="kicker" style="background:#feeaea;color:#b91c1c">تقويم</span>
+      <h2>اختبر نفسك — ٨ أسئلة</h2>
+      <p>اختار إجابة واحدة لكل سؤال، وبعدين اضغط «صحّح». درجتك بتتحفظ على الجهاز.</p>
+      <div id="quiz"></div>
+      <div class="foot">
+        <button class="btn" id="grade">صحّح الاختبار</button>
+        <button class="btn ghost" id="reset">إعادة</button>
+      </div>
+      <div class="res" id="res"></div>
+    </section>
+
+    <section id="s6">
+      <span class="kicker" style="background:#e7f7f3;color:#0f766e">مراجعة</span>
+      <h2>الخلاصة والأخطاء الشائعة</h2>
+      <table>
+        <tr><th>النوع</th><th>الصيغة العامة</th><th>المثال</th><th>العلامة المميزة</th></tr>
+        <tr><td>الاتحاد</td><td class="eq">A + B → AB</td><td class="eq">2Mg + O₂ → 2MgO</td><td>ناتج واحد</td></tr>
+        <tr><td>التحلل</td><td class="eq">AB → A + B</td><td class="eq">CaCO₃ → CaO + CO₂</td><td>متفاعل واحد</td></tr>
+        <tr><td>إحلال بسيط</td><td class="eq">A + BC → AC + B</td><td class="eq">Zn + CuSO₄ → ZnSO₄ + Cu</td><td>عنصر حرّ يحل محل عنصر</td></tr>
+        <tr><td>إحلال مزدوج</td><td class="eq">AB + CD → AD + CB</td><td class="eq">AgNO₃ + NaCl → AgCl + NaNO₃</td><td>تبادل أيونات / راسب</td></tr>
+        <tr><td>أكسدة واختزال</td><td class="eq">فقد/كسب إلكترونات</td><td class="eq">CuO + H₂ → Cu + H₂O</td><td>تغيّر في الأكسجين أو الإلكترونات</td></tr>
+        <tr><td>طاقة</td><td class="eq">طارد / ماص</td><td class="eq">احتراق المغنيسيوم</td><td>حرارة خارجة أو مُمتصة</td></tr>
+      </table>
+      <h3 style="margin-top:18px">أخطاء شائعة</h3>
+      <div class="grid2">
+        <div class="box" style="border-color:#fecaca;background:#fff7f7"><b>«Mg + O₂ → MgO موزونة»</b><br><small style="color:var(--grey)">لأ، الأكسجين مختلف. الصح 2Mg + O₂ → 2MgO.</small></div>
+        <div class="box" style="border-color:#fecaca;background:#fff7f7"><b>«2H₂O تعني ذرتين هيدروجين»</b><br><small style="color:var(--grey)">لأ، المعامل بيضرب الصيغة كلها: 4 ذرات هيدروجين وذرتين أكسجين.</small></div>
+        <div class="box" style="border-color:#fecaca;background:#fff7f7"><b>«Cu + ZnSO₄ يحدث تفاعل»</b><br><small style="color:var(--grey)">لأ، النحاس أقل نشاطًا من الزنك، فمش بيحل محله.</small></div>
+        <div class="box" style="border-color:#fecaca;background:#fff7f7"><b>«كل تفاعل بيطلع حرارة»</b><br><small style="color:var(--grey)">لأ، فيه تفاعلات ماصة للحرارة زي تحلل كربونات الكالسيوم.</small></div>
+      </div>
+      <div class="foot">
+        <a class="btn" href="./game.html" style="text-decoration:none">العب سباق التفاعلات</a>
+        <a class="btn ghost" href="./video.html" style="text-decoration:none">فيديو المحاكاة</a>
+        <a class="btn ghost" href="./index.html" style="text-decoration:none">كل الأجزاء</a>
+      </div>
+      <div class="credit">إشراف الدكتور أحمد أبو الفضل — الأستاذ علي سليم محمد<br>أنواع التفاعلات الكيميائية • الصف الثالث الإعدادي</div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* types */
+const TYPES = [
+  {n:"الاتحاد", c:"#1f6feb", f:"A + B → AB", ex:"2Mg + O₂ → 2MgO", d:"عنصران أو أكثر يتحدون ويكوّنون مركبًا واحدًا."},
+  {n:"التحلل", c:"#7c3aed", f:"AB → A + B", ex:"CaCO₃ → CaO + CO₂", d:"مركب واحد يتفكك إلى عنصرين أو أكثر بالحرارة أو الكهرباء."},
+  {n:"الإحلال البسيط", c:"#16a34a", f:"A + BC → AC + B", ex:"Zn + CuSO₄ → ZnSO₄ + Cu", d:"عنصر يحل محل عنصر آخر في مركبه، حسب سلسلة النشاط."},
+  {n:"الإحلال المزدوج", c:"#0d9488", f:"AB + CD → AD + CB", ex:"AgNO₃ + NaCl → AgCl + NaNO₃", d:"تبادل أيونات بين مركبين، وغالبًا ينتج راسب أو ماء."},
+  {n:"الأكسدة والاختزال", c:"#dc2626", f:"فقد/كسب إلكترونات", ex:"CuO + H₂ → Cu + H₂O", d:"الأكسدة فقد إلكترونات، والاختزال كسبها، وبيحصلوا مع بعض."},
+  {n:"الطاقة", c:"#f97316", f:"طارد / ماص للحرارة", ex:"احتراق المغنيسيوم", d:"طارد بيطلع حرارة، وماص بيمتصها من الوسط المحيط."}
+];
+const tw = document.getElementById("types");
+TYPES.forEach(t=>{
+  const d = document.createElement("div"); d.className="type";
+  d.innerHTML = '<div class="hd"><span class="dot" style="background:'+t.c+'"></span><span style="color:'+t.c+'">'+t.n+'</span></div>'+
+    '<div class="fm">'+t.f+'</div><div class="ex">'+t.ex+'</div><small>'+t.d+'</small>';
+  tw.appendChild(d);
+});
+
+/* series */
+const SERIES = ["K","Na","Li","Ca","Ba","Mg","Al","Zn","Fe","Sn","Pb","H","Cu","Hg","Ag","Pt","Au"];
+const sb = document.getElementById("series");
+SERIES.forEach((m,i)=>{
+  const d=document.createElement("div");
+  d.className="m";
+  d.style.background = i<=3 ? "#16a34a" : i<=11 ? "#f59e0b" : "#dc2626";
+  d.textContent=m; sb.appendChild(d);
+});
+
+/* quiz */
+const QS = [
+  {q:"2Mg + O₂ → 2MgO نوع التفاعل:", o:["اتحاد","تحلل","إحلال بسيط","إحلال مزدوج"], a:0},
+  {q:"CaCO₃ → CaO + CO₂ نوع التفاعل:", o:["اتحاد","تحلل","أكسدة واختزال","إحلال مزدوج"], a:1},
+  {q:"Zn + CuSO₄ → ZnSO₄ + Cu نوع التفاعل:", o:["تحلل","إحلال بسيط","اتحاد","إحلال مزدوج"], a:1},
+  {q:"AgNO₃ + NaCl → AgCl + NaNO₃ نوع التفاعل:", o:["إحلال مزدوج","اتحاد","تحلل","إحلال بسيط"], a:0},
+  {q:"CuO + H₂ → Cu + H₂O بيمثل:", o:["اتحاد","أكسدة واختزال","إحلال مزدوج","تحلل"], a:1},
+  {q:"المعادلة الموزونة الصحيحة هي:", o:["Mg + O₂ → MgO","2Mg + O₂ → 2MgO","Mg + O₂ → 2MgO","2Mg + 2O₂ → MgO"], a:1},
+  {q:"تفاعل بيطلع حرارة للوسط المحيط اسمه:", o:["ماص للحرارة","طارد للحرارة","تفاعل تعادل","تفاعل تحلل"], a:1},
+  {q:"أي فلز يقدر يحل محل النحاس في محلول كبريتات النحاس؟", o:["الفضة","الذهب","الزنك","الزئبق"], a:2}
+];
+const qbox = document.getElementById("quiz");
+QS.forEach((q,i)=>{
+  const d = document.createElement("div"); d.className="q"; d.id="q"+i;
+  d.innerHTML = '<div class="qt">'+(i+1)+') '+q.q+'</div>' +
+    q.o.map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'">'+o+'</label>').join("");
+  qbox.appendChild(d);
+});
+const KEY = "chem_platform_score_v1";
+function grade(){
+  let score=0, unanswered=0;
+  QS.forEach((q,i)=>{
+    const sel = document.querySelector('input[name="q'+i+'"]:checked');
+    const box = document.getElementById("q"+i);
+    box.querySelectorAll("label").forEach(l=>{ l.style.background=""; l.style.fontWeight=""; });
+    if(!sel){ unanswered++; return; }
+    const v = +sel.value;
+    const labels = box.querySelectorAll("label");
+    labels[q.a].style.background = "#f0fdf4"; labels[q.a].style.fontWeight = "800";
+    if(v === q.a) score++;
+    else { labels[v].style.background = "#fef2f2"; labels[v].style.fontWeight = "800"; }
+  });
+  const res = document.getElementById("res");
+  const pct = Math.round(score/QS.length*100);
+  res.className = "res show " + (pct>=60?"ok":"no");
+  res.innerHTML = "<b>درجتك: "+score+" من "+QS.length+" ("+pct+"%)</b><br>" +
+    (pct>=90?"ممتاز، إنت ماسك الدرس كويس.":pct>=70?"كويس جدًا، راجع الأخطاء بس.":pct>=50?"مقبول، محتاج مراجعة للأنواع.":"راجع الدرس تاني وجرب من جديد.") +
+    (unanswered?"<br>فيه "+unanswered+" سؤال من غير إجابة.":"");
+  try{ localStorage.setItem(KEY, JSON.stringify({score, total:QS.length, at:Date.now()})); }catch(e){}
+}
+document.getElementById("grade").onclick = grade;
+document.getElementById("reset").onclick = ()=>{
+  document.querySelectorAll('#quiz input').forEach(i=>i.checked=false);
+  document.querySelectorAll('#quiz label').forEach(l=>{l.style.background="";l.style.fontWeight="";});
+  document.getElementById("res").className="res";
+  document.getElementById("res").innerHTML="";
+};
+
+/* progress + active nav */
+const ids = ["s0","s1","s2","s3","s4","s5","s6"];
+const seen = new Set();
+function mark(id){
+  if(seen.has(id)) return;
+  seen.add(id);
+  const a = document.querySelector('aside a[data-s="'+id+'"]');
+  if(a){ a.classList.add("done"); a.querySelector(".n").textContent = "✓"; }
+  const pct = Math.round(seen.size/ids.length*100);
+  document.getElementById("pbar").style.width = pct+"%";
+  document.getElementById("ptxt").textContent = pct+"%";
+}
+const obs = new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      mark(e.target.id);
+      document.querySelectorAll("aside a").forEach(a=>a.classList.toggle("on", a.dataset.s===e.target.id));
+    }
+  });
+}, {threshold:.25});
+ids.forEach(id=>{ const el=document.getElementById(id); if(el) obs.observe(el); });
+</script>
+</body>
+</html>

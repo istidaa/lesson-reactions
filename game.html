@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سباق التفاعلات — أنواع التفاعلات الكيميائية</title>
+<style>
+  :root{
+    --ink:#141d33; --grey:#5d6b83; --line:#e2e8f4;
+    --blue:#1f6feb; --green:#16a34a; --orange:#f97316; --violet:#7c3aed;
+    --red:#dc2626; --teal:#0d9488;
+    --shadow:0 18px 40px -18px rgba(23,42,84,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+    color:var(--ink); min-height:100vh;
+    background:
+      radial-gradient(1100px 600px at 88% -8%, #e2ecff 0%, rgba(226,236,255,0) 60%),
+      radial-gradient(900px 520px at 4% 104%, #e4f7ee 0%, rgba(228,247,238,0) 62%),
+      radial-gradient(700px 460px at 50% 50%, #fff6ea 0%, rgba(255,246,234,0) 70%),
+      #f7faff;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:22px 18px 60px}
+  .brand{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-bottom:6px}
+  .brand .sup{font-size:12.5px;color:var(--grey);letter-spacing:.2px}
+  .brand .name{font-size:16px;font-weight:800;color:var(--ink)}
+  .brand .rule{height:3px;width:96px;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--teal));margin-top:6px}
+  header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--blue);box-shadow:var(--shadow)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(31,111,235,.15)}
+
+  /* ---------- start ---------- */
+  .hero{margin-top:26px;display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch}
+  @media(max-width:860px){.hero{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}
+  .hero-main{padding:30px 28px 28px}
+  h1{font-size:clamp(26px,3.6vw,40px);line-height:1.25;margin:0 0 10px;font-weight:900;letter-spacing:-.4px}
+  h1 .g{background:linear-gradient(90deg,var(--blue),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--grey);font-size:16.5px;line-height:1.85;margin:0 0 20px}
+  .pillars{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+  .pill{background:#f3f7ff;border:1px solid #dbe7ff;color:#1b4fa8;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700}
+  .btn{border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:17px;color:#fff;
+    background:linear-gradient(135deg,#2563eb,#1f6feb 55%,#0d9488);padding:16px 34px;border-radius:16px;
+    box-shadow:0 16px 30px -14px rgba(31,111,235,.85);transition:transform .15s ease,box-shadow .15s ease}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 20px 34px -14px rgba(31,111,235,.9)}
+  .btn.ghost{background:#fff;color:var(--blue);border:1.5px solid #cfe0ff;box-shadow:none}
+  .btn.small{font-size:14.5px;padding:11px 20px;border-radius:13px}
+  .hero-side{padding:24px;display:flex;flex-direction:column;gap:14px;justify-content:center;background:linear-gradient(160deg,#fff,#f6faff)}
+  .round{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+  .num{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;flex:0 0 auto}
+  .round p{margin:2px 0 0;font-size:13.5px;color:var(--grey);line-height:1.7}
+  .round b{font-size:14.5px}
+
+  /* ---------- play ---------- */
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:18px 0 14px;flex-wrap:wrap}
+  .stats{display:flex;gap:10px;flex-wrap:wrap}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:13.5px;font-weight:700;color:var(--grey)}
+  .stat b{color:var(--ink);font-size:16px}
+  .dots{display:flex;gap:6px;flex-wrap:wrap}
+  .d{width:12px;height:12px;border-radius:50%;background:#dbe4f5}
+  .d.ok{background:var(--green)} .d.no{background:var(--red)} .d.now{background:var(--blue);transform:scale(1.25)}
+  .timer{height:9px;border-radius:9px;background:#e6edf9;overflow:hidden;margin:6px 0 18px}
+  .timer > i{display:block;height:100%;width:100%;border-radius:9px;background:linear-gradient(90deg,var(--green),#84cc16);transition:width .25s linear}
+  .timer.warn > i{background:linear-gradient(90deg,#f59e0b,var(--orange))}
+  .timer.danger > i{background:linear-gradient(90deg,#ef4444,var(--red))}
+
+  .qcard{padding:26px 24px;position:relative;overflow:hidden}
+  .qtag{font-size:13px;font-weight:800;color:var(--violet);letter-spacing:.2px}
+  .qtext{font-size:clamp(19px,2.4vw,26px);font-weight:900;margin:8px 0 6px;line-height:1.5}
+  .eq{direction:ltr;font-family:"Cambria Math","Segoe UI",Georgia,serif;font-size:clamp(24px,4.2vw,44px);
+    font-weight:700;text-align:center;padding:18px 10px;margin:14px 0 4px;border-radius:18px;
+    background:linear-gradient(180deg,#f6f9ff,#eef4ff);border:1px dashed #cfe0ff;color:#12213d;letter-spacing:.5px}
+  .hint{color:var(--grey);font-size:14px;text-align:center;margin:6px 0 18px}
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:760px){.opts{grid-template-columns:repeat(2,1fr)}}
+  .opt{position:relative;cursor:pointer;border:1.6px solid var(--line);background:#fff;border-radius:18px;
+    padding:16px 12px;font-family:inherit;font-size:15.5px;font-weight:800;color:var(--ink);
+    transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease;box-shadow:0 8px 18px -14px rgba(23,42,84,.5)}
+  .opt:hover{transform:translateY(-2px);border-color:#bcd3ff;box-shadow:0 14px 24px -16px rgba(31,111,235,.7)}
+  .opt .bar-top{position:absolute;inset-inline:14px;top:0;height:5px;border-radius:0 0 6px 6px;opacity:.9}
+  .opt.good{border-color:#86efac;background:#f0fdf4}
+  .opt.bad{border-color:#fecaca;background:#fef2f2}
+  .opt:disabled{cursor:default;opacity:.96}
+
+  .fb{margin-top:16px;border-radius:18px;padding:16px 18px;display:none;font-size:15px;line-height:1.85;border:1px solid}
+  .fb.show{display:block;animation:pop .25s ease}
+  .fb.ok{background:#f0fdf4;border-color:#bbf7d0;color:#14532d}
+  .fb.no{background:#fef2f2;border-color:#fecaca;color:#7f1d1d}
+  .fb b{font-size:15.5px}
+  @keyframes pop{from{transform:scale(.98);opacity:0}to{transform:scale(1);opacity:1}}
+
+  /* ---------- end ---------- */
+  .score-wrap{padding:34px 26px;text-align:center}
+  .big{font-size:64px;font-weight:900;line-height:1;margin:6px 0}
+  .stars{font-size:30px;letter-spacing:6px;margin:8px 0 4px}
+  .review{margin-top:22px;text-align:right;display:grid;gap:10px}
+  .rv{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+  .rv .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;flex:0 0 auto;font-size:13px}
+  .rv small{display:block;color:var(--grey);margin-top:3px;line-height:1.7}
+  .foot{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .credit{margin-top:30px;text-align:center;color:var(--grey);font-size:12.5px;line-height:1.9}
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="sup">إشراف الدكتور أحمد أبو الفضل</span>
+      <span class="name">الأستاذ علي سليم محمد</span>
+      <span class="rule"></span>
+    </div>
+    <span class="kicker"><span class="dot"></span> علوم — الصف الثالث الإعدادي</span>
+  </header>
+
+  <!-- START -->
+  <section id="start">
+    <div class="hero">
+      <div class="card hero-main">
+        <h1>سباق <span class="g">التفاعلات الكيميائية</span></h1>
+        <p class="lead">لعبة سريعة تصنّف فيها المعادلات إلى أنواعها، وتفرّق بين التفاعلات الطاردة والماصّة للحرارة. كل إجابة صحيحة تُقرّبك من اللقب، وكل خطأ بيعلّمك حاجة جديدة.</p>
+        <div class="pillars">
+          <span class="pill">١٨ سؤالًا</span>
+          <span class="pill">٢٠ ثانية للسؤال</span>
+          <span class="pill">شرح بعد كل إجابة</span>
+        </div>
+        <button class="btn" id="go">ابدأ السباق</button>
+      </div>
+      <div class="card hero-side">
+        <div class="round">
+          <span class="num" style="background:linear-gradient(135deg,#2563eb,#1f6feb)">١</span>
+          <div><b>جولة تصنيف المعادلات</b><p>١٢ معادلة، وكل واحدة لازم تختار نوعها الصح من خمسة أنواع.</p></div>
+        </div>
+        <div class="round">
+          <span class="num" style="background:linear-gradient(135deg,#f97316,#f59e0b)">٢</span>
+          <div><b>جولة الطاقة</b><p>٦ مواقف من الدرس، تحدد فيها: طارد للحرارة أم ماص للحرارة؟</p></div>
+        </div>
+        <div class="round">
+          <span class="num" style="background:linear-gradient(135deg,#0d9488,#14b8a6)">٣</span>
+          <div><b>النتيجة والمراجعة</b><p>درجتك، ونجومك، ومراجعة كل سؤال مع الإجابة الصحيحة.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play" class="hide">
+    <div class="bar">
+      <div class="stats">
+        <span class="stat">السؤال <b id="qn">1</b> / <b id="qt">18</b></span>
+        <span class="stat">النقاط <b id="score">0</b></span>
+        <span class="stat">متتالية <b id="streak">0</b> 🔥</span>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="timer" id="timer"><i></i></div>
+    <div class="card qcard">
+      <div class="qtag" id="qtag">جولة التصنيف</div>
+      <div class="qtext" id="qtext">ما نوع التفاعل؟</div>
+      <div class="eq" id="eq">2Mg + O₂ → 2MgO</div>
+      <div class="hint" id="hint"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb"></div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section id="end" class="hide">
+    <div class="card score-wrap">
+      <div class="qtag">خلصت السباق</div>
+      <div class="big" id="finalScore">0</div>
+      <div style="color:var(--grey);font-weight:700" id="finalOf">من 18 نقطة</div>
+      <div class="stars" id="stars">⭐</div>
+      <div style="color:var(--grey);font-size:15px;margin-top:6px" id="verdict"></div>
+      <div class="review" id="review"></div>
+      <div class="foot">
+        <button class="btn small" id="again">العب تاني</button>
+        <a class="btn ghost small" href="./index.html" style="text-decoration:none;display:inline-block">رجوع للصفحة الرئيسية</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="credit">
+    إشراف الدكتور أحمد أبو الفضل — الأستاذ علي سليم محمد<br>
+    أنواع التفاعلات الكيميائية • الصف الثالث الإعدادي
+  </div>
+</div>
+
+<script>
+const TYPES = {
+  union:   {ar:"اتحاد",         col:"#1f6feb"},
+  decomp:  {ar:"تحلل",          col:"#7c3aed"},
+  single:  {ar:"إحلال بسيط",    col:"#16a34a"},
+  double:  {ar:"إحلال مزدوج",   col:"#0d9488"},
+  redox:   {ar:"أكسدة واختزال", col:"#dc2626"}
+};
+const ROUND1 = [
+  {eq:"2Mg + O₂ → 2MgO", a:"union",
+   why:"عنصران (مغنيسيوم وأكسجين) اتحدا وكوّنوا مركبًا واحدًا هو أكسيد المغنيسيوم."},
+  {eq:"CaCO₃ → CaO + CO₂", a:"decomp",
+   why:"مركب واحد (كربونات الكالسيوم) تفكّك إلى مركبين: أكسيد الكالسيوم وثاني أكسيد الكربون."},
+  {eq:"Zn + CuSO₄ → ZnSO₄ + Cu", a:"single",
+   why:"الزنك حلّ محل النحاس في محلول كبريتات النحاس، لأنه أعلى منه في سلسلة النشاط."},
+  {eq:"AgNO₃ + NaCl → AgCl + NaNO₃", a:"double",
+   why:"تبادل أيونات بين مركبين: الفضة والكحل/الصوديوم تبادلا مكانهما، والناتج راسب أبيض."},
+  {eq:"CuO + H₂ → Cu + H₂O", a:"redox",
+   why:"النحاس اختُزل (فقد الأكسجين) والهيدروجين تأكسد (اتحد بالأكسجين): أكسدة واختزال معًا."},
+  {eq:"2H₂ + O₂ → 2H₂O", a:"union",
+   why:"الهيدروجين والأكسجين اتحدا وكوّنا الماء، وهو مركب واحد."},
+  {eq:"2KClO₃ → 2KCl + 3O₂", a:"decomp",
+   why:"مركب واحد تفكّك إلى مركبين، وعملية التسخين مع ثاني أكسيد المنجنيز تسرّعها."},
+  {eq:"Fe + CuSO₄ → FeSO₄ + Cu", a:"single",
+   why:"الحديد حلّ محل النحاس، والحديد أعلى نشاطًا من النحاس في السلسلة."},
+  {eq:"NaOH + HCl → NaCl + H₂O", a:"double",
+   why:"إحلال مزدوج بين حمض وقاعدة، والناتج ملح وماء (تفاعل تعادل)."},
+  {eq:"2Na + Cl₂ → 2NaCl", a:"union",
+   why:"فلز الصوديوم اتحد مع غاز الكلور وكوّن ملح الطعام."},
+  {eq:"2H₂O₂ → 2H₂O + O₂", a:"decomp",
+   why:"فوق أكسيد الهيدروجين تفكّك إلى ماء وأكسجين، وده تحلل."},
+  {eq:"Mg + 2HCl → MgCl₂ + H₂", a:"single",
+   why:"المغنيسيوم حلّ محل الهيدروجين في الحمض، وطلع غاز الهيدروجين."}
+];
+const ROUND2 = [
+  {eq:"احتراق المغنيسيوم في الهواء", a:"طارد", col:"#f97316",
+   why:"بينتج ضوء ساطع وحرارة، فالطاقة خرجت من التفاعل للوسط المحيط."},
+  {eq:"وضع كربونات الصوديوم في الخل", a:"ماص", col:"#0d9488",
+   why:"الإحساس بالبرودة معناه أن التفاعل سحب حرارة من الوسط، فهو ماص للحرارة."},
+  {eq:"تحلل كربونات الكالسيوم بالتسخين", a:"ماص", col:"#0d9488",
+   why:"محتاج حرارة مستمرة من الخارج ليكمل، فالطاقة تدخل إلى التفاعل."},
+  {eq:"احتراق الوقود في الموقد", a:"طارد", col:"#f97316",
+   why:"حرارة ولهب بيطلعوا للخارج، والوسط المحيط بيسخن."},
+  {eq:"تفاعل حمض مع قاعدة (التعادل)", a:"طارد", col:"#f97316",
+   why:"الوسط بيسخن ولو بشكل بسيط، والطاقة بتنتقل للخارج."},
+  {eq:"ذوبان نترات الأمونيوم في الماء", a:"ماص", col:"#0d9488",
+   why:"درجة حرارة المحلول بتقل، يعني التفاعل امتص طاقة من الماء."}
+];
+
+const S = {i:0, score:0, streak:0, answers:[], timer:null, left:20, locked:false};
+const $ = id => document.getElementById(id);
+const all = ROUND1.length + ROUND2.length;
+
+function startGame(){
+  S.i = 0; S.score = 0; S.streak = 0; S.answers = [];
+  $("start").classList.add("hide"); $("end").classList.add("hide"); $("play").classList.remove("hide");
+  $("qt").textContent = all;
+  buildDots();
+  render();
+}
+
+function buildDots(){
+  const d = $("dots"); d.innerHTML = "";
+  for(let i=0;i<all;i++){ const s=document.createElement("span"); s.className="d"; s.id="dot"+i; d.appendChild(s); }
+}
+
+function currentQ(){
+  return S.i < ROUND1.length
+    ? {round:1, tag:"جولة التصنيف — ما نوع التفاعل؟", eq:ROUND1[S.i].eq, a:ROUND1[S.i].a, why:ROUND1[S.i].why}
+    : {round:2, tag:"جولة الطاقة — طارد أم ماص للحرارة؟", eq:ROUND2[S.i-ROUND1.length].eq,
+       a:ROUND2[S.i-ROUND1.length].a, why:ROUND2[S.i-ROUND1.length].why};
+}
+
+function render(){
+  S.locked = false;
+  const q = currentQ();
+  $("qn").textContent = S.i+1;
+  $("score").textContent = S.score;
+  $("streak").textContent = S.streak;
+  $("qtag").textContent = q.tag;
+  $("qtext").textContent = q.round===1 ? "اختر نوع التفاعل الصحيح" : "التفاعل ده طارد ولا ماص للحرارة؟";
+  $("eq").textContent = q.eq;
+  $("eq").style.fontFamily = q.round===1 ? '"Cambria Math","Segoe UI",Georgia,serif' : 'inherit';
+  $("hint").textContent = q.round===1 ? "راجع: عدد المواد المتفاعلة والناتجة، وهل حلّ عنصر محل عنصر آخر." : "اسأل نفسك: الطاقة خرجت للوسط ولا دخلت من الوسط؟";
+  const fb = $("fb"); fb.className = "fb"; fb.innerHTML = "";
+  document.querySelectorAll(".d").forEach((el,i)=>{ el.classList.toggle("now", i===S.i); });
+
+  const box = $("opts"); box.innerHTML = "";
+  const choices = q.round===1
+    ? Object.keys(TYPES).map(k=>({k, label:TYPES[k].ar, col:TYPES[k].col}))
+    : [{k:"طارد",label:"طارد للحرارة",col:"#f97316"},{k:"ماص",label:"ماص للحرارة",col:"#0d9488"}];
+  choices.forEach(c=>{
+    const b = document.createElement("button");
+    b.className = "opt"; b.type="button";
+    b.innerHTML = '<span class="bar-top" style="background:'+c.col+'"></span>' + c.label;
+    b.onclick = ()=>answer(c.k, b);
+    box.appendChild(b);
+  });
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(S.timer);
+  S.left = 20;
+  const t = $("timer"); t.className = "timer"; t.firstElementChild.style.width = "100%";
+  S.timer = setInterval(()=>{
+    S.left -= 0.25;
+    const pct = Math.max(0, S.left/20*100);
+    t.firstElementChild.style.width = pct + "%";
+    t.className = "timer" + (pct < 25 ? " danger" : pct < 55 ? " warn" : "");
+    if(S.left <= 0){ clearInterval(S.timer); timeoutAnswer(); }
+  }, 250);
+}
+
+function timeoutAnswer(){
+  if(S.locked) return;
+  S.locked = true;
+  const q = currentQ();
+  document.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+  document.querySelectorAll(".opt").forEach(b=>{
+    if(b.textContent.trim() === (q.round===1 ? TYPES[q.a].ar : q.a)) b.classList.add("good");
+  });
+  S.streak = 0;
+  S.answers.push({q, ok:false, timed:true});
+  showFb(false, q, "انتهى الوقت ⏱");
+  $("dot"+S.i).className = "d no";
+}
+
+function answer(key, btn){
+  if(S.locked) return;
+  S.locked = true;
+  clearInterval(S.timer);
+  const q = currentQ();
+  const ok = key === q.a;
+  document.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+  if(ok){ btn.classList.add("good"); S.score += 1 + (S.streak >= 2 ? 1 : 0); S.streak++; }
+  else{
+    btn.classList.add("bad");
+    document.querySelectorAll(".opt").forEach(b=>{
+      if(b.textContent.trim() === (q.round===1 ? TYPES[q.a].ar : q.a)) b.classList.add("good");
+    });
+    S.streak = 0;
+  }
+  S.answers.push({q, ok});
+  $("score").textContent = S.score;
+  $("streak").textContent = S.streak;
+  $("dot"+S.i).className = "d " + (ok ? "ok" : "no");
+  showFb(ok, q);
+}
+
+function showFb(ok, q, extra){
+  const fb = $("fb");
+  fb.className = "fb show " + (ok ? "ok" : "no");
+  const correct = q.round===1 ? TYPES[q.a].ar : q.a;
+  fb.innerHTML = "<b>" + (ok ? "صح ✅" : (extra || "الإجابة الصحيحة: " + correct)) + "</b><br>" + q.why +
+    '<div style="margin-top:12px"><button class="btn small" id="next">' + (S.i+1 >= all ? "شوف نتيجتك" : "السؤال التالي") + "</button></div>";
+  $("next").onclick = next;
+  $("next").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function next(){
+  S.i++;
+  if(S.i >= all) return finish();
+  render();
+}
+
+function finish(){
+  clearInterval(S.timer);
+  $("play").classList.add("hide"); $("end").classList.remove("hide");
+  const correct = S.answers.filter(a=>a.ok).length;
+  $("finalScore").textContent = S.score;
+  $("finalOf").textContent = "من " + all + " نقطة (إجابات صحيحة: " + correct + ")";
+  const pct = correct / all;
+  $("stars").textContent = pct >= .9 ? "⭐⭐⭐⭐⭐" : pct >= .75 ? "⭐⭐⭐⭐" : pct >= .55 ? "⭐⭐⭐" : pct >= .35 ? "⭐⭐" : "⭐";
+  $("verdict").textContent = pct >= .9 ? "ممتاز! ماسك الأنواع الستة بثبات."
+    : pct >= .75 ? "كويس جدًا، راجع الأخطاء وتبقى كامل."
+    : pct >= .55 ? "مقبول، ومحتاج مراجعة سريعة للأنواع."
+    : "يلا نرجع للدرس ونعيد السباق، إنت قادر.";
+  const rv = $("review"); rv.innerHTML = "";
+  S.answers.forEach((a,i)=>{
+    const el = document.createElement("div"); el.className="rv";
+    el.innerHTML = '<span class="ic" style="background:'+(a.ok?"#16a34a":"#dc2626")+'">'+(a.ok?"✓":"✕")+"</span>" +
+      '<div><b style="direction:ltr;display:inline-block">'+a.q.eq+"</b><small>"+a.q.why+"</small></div>";
+    rv.appendChild(el);
+  });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+$("go").onclick = startGame;
+$("again").onclick = startGame;
+</script>
+</body>
+</html>
