@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أنواع التفاعلات الكيميائية · حزمة الدرس الكاملة</title>
+<meta name="description" content="حزمة درس أنواع التفاعلات الكيميائية للصف الثالث الإعدادي: تحضير وورد، عرض تقديمي، لعبة تفاعلية، فيديو محاكاة، منصة درس، وتطبيقات. إعداد الأستاذ علي سليم محمد، إشراف الدكتور أحمد أبو الفضل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0e1729; --ink2:#28354e; --grey:#5c6a83; --line:#e4eaf6;
+    --blue:#2563eb; --violet:#7c3aed; --green:#15a34a; --orange:#f97316; --teal:#0d9488; --rose:#e11d48;
+    --card:rgba(255,255,255,.86);
+    --sh:0 24px 50px -28px rgba(14,30,66,.5);
+    --sh-hi:0 34px 64px -26px rgba(14,30,66,.55);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif; color:var(--ink);
+    background:
+      radial-gradient(900px 520px at 88% -8%, #d9e6ff 0, rgba(217,230,255,0) 62%),
+      radial-gradient(760px 480px at 4% 4%, #d8f7ec 0, rgba(216,247,236,0) 60%),
+      radial-gradient(820px 520px at 62% 104%, #ffeed9 0, rgba(255,238,217,0) 62%),
+      linear-gradient(180deg,#f7faff 0,#fdfeff 46%,#f6f9ff 100%);
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  /* decorative layer */
+  .deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;animation:float 14s ease-in-out infinite}
+  .o1{width:180px;height:180px;top:6%;left:-40px;background:radial-gradient(circle at 32% 28%,#bcd4ff,#5b8def 60%,#2f5fd0)}
+  .o2{width:110px;height:110px;top:52%;right:-30px;background:radial-gradient(circle at 34% 30%,#c7f6e6,#31c48d 62%,#0f8a63);animation-delay:-4s}
+  .o3{width:74px;height:74px;top:20%;right:14%;background:radial-gradient(circle at 34% 30%,#ffe6c9,#f9a04d 62%,#e2701a);animation-delay:-8s;opacity:.42}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(6deg)}}
+  .mol{position:absolute;top:10%;left:6%;width:220px;opacity:.16;animation:spin 60s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .wrap{position:relative;z-index:1;max-width:1140px;margin:0 auto;padding:26px 18px 70px}
+
+  header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .brand .sup{display:block;font-size:13px;color:var(--grey);font-weight:600;letter-spacing:.2px}
+  .brand .who{display:block;font-size:19px;font-weight:900;margin:2px 0 0}
+  .brand .rule{display:block;height:4px;width:104px;border-radius:4px;margin-top:8px;
+    background:linear-gradient(90deg,var(--blue),var(--teal) 60%,var(--green))}
+  .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:800;
+    color:var(--blue);box-shadow:var(--sh);white-space:nowrap}
+
+  .hero{margin:34px 0 6px;max-width:860px}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:800;color:#1d4ed8;background:#e8efff;border:1px solid #d3e0ff;
+    border-radius:999px;padding:6px 14px;margin-bottom:16px}
+  h1.big{font-size:clamp(30px,5.2vw,54px);line-height:1.18;margin:0 0 14px;font-weight:900;letter-spacing:-.4px}
+  h1.big em{font-style:normal;background:linear-gradient(96deg,#2563eb,#0d9488 55%,#15a34a);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--ink2);font-size:16.5px;line-height:2;margin:0}
+
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 8px}
+  .btn{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;border-radius:18px;padding:14px 24px;
+    font-weight:900;font-size:15.5px;line-height:1.5;transition:transform .16s ease, box-shadow .16s ease}
+  .btn small{font-size:11.5px;font-weight:600;opacity:.85}
+  .btn.primary{color:#fff;background:linear-gradient(135deg,#2563eb,#0d9488);box-shadow:0 20px 38px -20px rgba(37,99,235,.9)}
+  .btn.primary:hover{transform:translateY(-3px);box-shadow:0 26px 46px -20px rgba(37,99,235,.95)}
+  .btn.ghost{color:#1d4ed8;background:#fff;border:1.5px solid #d7e2fb;box-shadow:var(--sh)}
+  .btn.ghost:hover{transform:translateY(-3px)}
+
+  .facts{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0;padding:0;list-style:none}
+  .facts li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12.8px;
+    font-weight:700;color:#26406b;box-shadow:0 10px 22px -18px rgba(20,40,90,.8)}
+  .facts li b{color:var(--blue);font-weight:900}
+
+  .sec-title{display:flex;align-items:center;gap:12px;margin:46px 0 4px}
+  .sec-title h2{margin:0;font-size:22px;font-weight:900}
+  .sec-title span{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+  @media(max-width:920px){.cards{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){.cards{grid-template-columns:1fr}}
+
+  a.card{position:relative;display:flex;flex-direction:column;gap:11px;text-decoration:none;color:inherit;
+    background:var(--card);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:26px;padding:24px 22px 20px;
+    box-shadow:var(--sh);overflow:hidden;transition:transform .18s ease, box-shadow .18s ease, border-color .18s}
+  a.card:hover{transform:translateY(-6px);box-shadow:var(--sh-hi);border-color:#cfdcf5}
+  a.card::before{content:"";position:absolute;inset-inline:0;top:0;height:7px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 45%,#ffffff))}
+  a.card::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;inset-inline-end:-60px;bottom:-70px;
+    background:radial-gradient(circle,color-mix(in srgb,var(--c) 26%,#ffffff),transparent 70%);opacity:.55}
+  .num{position:absolute;inset-inline-end:20px;top:16px;font-size:42px;font-weight:900;color:#eef3fd;line-height:1}
+  .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .ic{width:54px;height:54px;flex:0 0 auto;border-radius:17px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(150deg,color-mix(in srgb,var(--c) 72%,#ffffff),var(--c) 62%,color-mix(in srgb,var(--c) 78%,#000000));
+    box-shadow:0 16px 28px -14px color-mix(in srgb,var(--c) 70%,transparent), inset 0 2px 0 rgba(255,255,255,.45), inset 0 -3px 8px rgba(0,0,0,.18);
+    text-shadow:0 2px 4px rgba(0,0,0,.22)}
+  .ic svg{width:27px;height:27px;display:block}
+  a.card h3{margin:2px 0 0;font-size:18.5px;font-weight:900;line-height:1.5}
+  a.card p{margin:0;color:var(--grey);font-size:14px;line-height:1.95}
+  .go{margin-top:auto;padding-top:6px;font-size:13.5px;font-weight:900;color:var(--c);display:flex;align-items:center;gap:6px}
+  .tag{font-size:11.5px;font-weight:800;color:#43536f;background:#f2f6fd;border:1px solid #e2eaf8;
+    border-radius:999px;padding:4px 10px;white-space:nowrap}
+
+  .steps{margin-top:20px;background:linear-gradient(180deg,#ffffff,#fbfdff);border:1px solid var(--line);border-radius:26px;
+    padding:26px 24px;box-shadow:var(--sh)}
+  .steps h2{margin:0 0 6px;font-size:19px;font-weight:900}
+  .steps ol{margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:820px){.steps ol{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.steps ol{grid-template-columns:1fr}}
+  .steps li{position:relative;background:#f7faff;border:1px solid #e8eefb;border-radius:18px;padding:16px 16px 14px}
+  .steps li b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:9px;background:#2563eb;color:#fff;
+    font-size:12.5px;margin-bottom:8px}
+  .steps li h4{margin:0 0 4px;font-size:14.5px;font-weight:900}
+  .steps li p{margin:0;font-size:13px;color:var(--grey);line-height:1.85}
+
+  footer{margin-top:44px;text-align:center;color:var(--grey);font-size:13px;line-height:2}
+  footer b{color:var(--ink2);font-weight:900}
+</style>
+</head>
+<body>
+<div class="deco" aria-hidden="true">
+  <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+  <svg class="mol" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="14" fill="#2563eb"/>
+    <circle cx="100" cy="34" r="10" fill="#0d9488"/>
+    <circle cx="160" cy="132" r="10" fill="#7c3aed"/>
+    <circle cx="40" cy="132" r="10" fill="#f97316"/>
+    <path d="M100 86V44M112 108l40 20M88 108l-40 20" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="sup">تحت إشراف الدكتور أحمد أبو الفضل</span>
+      <span class="who">الأستاذ علي سليم محمد</span>
+      <span class="rule"></span>
+    </div>
+    <span class="pill">حزمة الدرس الكاملة · ٦ أجزاء</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">الصف الثالث الإعدادي · العلوم (كيمياء) · الوحدة الأولى</span>
+      <h1 class="big">أنواع <em>التفاعلات</em> الكيميائية</h1>
+      <p class="lead">
+        حزمة درس واحدة فيها ستة أجزاء تشتغل مع بعض: تحضير مكتوب، عرض تقديمي، لعبة تفاعلية، فيديو محاكاة،
+        منصة درس، وأدوات وتطبيقات. كل جزء بيفتح من لينكه على طول، من غير تسجيل ولا برامج.
+      </p>
+
+      <div class="cta">
+        <a class="btn primary" href="./lesson-package.zip" download="حزمة الدرس الكاملة - أنواع التفاعلات الكيميائية.zip">
+          تحميل الحزمة كاملة ⤓
+          <small>ZIP · الملفات + الفيديو + الصفحات</small>
+        </a>
+        <a class="btn ghost" href="#parts">شوف الأجزاء الستة ↓</a>
+      </div>
+
+      <ul class="facts">
+        <li><b>٢٨</b> شريحة عرض</li>
+        <li><b>١٠</b> صفحات تحضير</li>
+        <li><b>١٨</b> سؤال في اللعبة</li>
+        <li><b>٥٠</b> ثانية فيديو محاكاة</li>
+        <li><b>٨</b> أسئلة اختبار بتصحيح فوري</li>
+      </ul>
+    </section>
+
+    <div class="sec-title" id="parts">
+      <h2>أجزاء الحزمة</h2><span></span>
+    </div>
+
+    <section class="cards">
+      <a class="card" style="--c:#2563eb" href="./word.docx" download>
+        <span class="num">01</span>
+        <div class="head"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5l1.3 4 1.7-4 1.7 4 1.3-4"/></svg></span><span class="tag">ملف Word</span></div>
+        <h3>تحضير الدرس</h3>
+        <p>بيانات الدرس والأهداف على سلم الفهم، تحليل المحتوى، استراتيجيات التدريس، خطوات الحصة بالتوقيت، أنشطة وتقويم وواجب ومراجع.</p>
+        <span class="go">تحميل الملف ⤓</span>
+      </a>
+
+      <a class="card" style="--c:#7c3aed" href="./slides.pptx" download>
+        <span class="num">02</span>
+        <div class="head"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/><path d="M9.5 12V8h2.2a2 2 0 0 1 0 4H9.5"/></svg></span><span class="tag">ملف PowerPoint</span></div>
+        <h3>العرض التقديمي</h3>
+        <p>٢٨ شريحة بتصميم بصري: الأنواع الستة بأمثلتها وصيغها العامة، جداول مقارنة، وشرائح تقويم سريع بإجاباتها.</p>
+        <span class="go">تحميل العرض ⤓</span>
+      </a>
+
+      <a class="card" style="--c:#15a34a" href="./game.html">
+        <span class="num">03</span>
+        <div class="head"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11h3M14 11h3"/><path d="M6.5 7h11a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4c-1.2 0-2-.6-2.6-1.4L14 14h-4l-.9 1.6C8.5 16.4 7.7 17 6.5 17a4 4 0 0 1-4-4v-2a4 4 0 0 1 4-4z"/></svg></span><span class="tag">تُلعب أونلاين</span></div>
+        <h3>لعبة سباق التفاعلات</h3>
+        <p>١٨ سؤالًا مع مؤقت ونقاط وشرح بعد كل إجابة، ونتيجة نهائية ومراجعة للأخطاء، وتقدر تعيدها من الأول.</p>
+        <span class="go">ابدأ اللعب ←</span>
+      </a>
+
+      <a class="card" style="--c:#f97316" href="./video.html">
+        <span class="num">04</span>
+        <div class="head"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor" stroke="none"/></svg></span><span class="tag">فيديو</span></div>
+        <h3>فيديو المحاكاة</h3>
+        <p>احتراق المغنيسيوم خطوة بخطوة من المتفاعلات للمعادلة الموزونة، مع تعليق صوتي، في أقل من دقيقة.</p>
+        <span class="go">شوف الفيديو ←</span>
+      </a>
+
+      <a class="card" style="--c:#0d9488" href="./platform.html">
+        <span class="num">05</span>
+        <div class="head"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M9 20h6M12 16.5V20"/><path d="M6.5 8.5h6M6.5 12h4"/></svg></span><span class="tag">منصة</span></div>
+        <h3>منصة الدرس</h3>
+        <p>الدرس كامل على محطات متتابعة مع متابعة تقدم، وبعده اختبار من ٨ أسئلة بيصحح نفسه ويشرح إجابة كل سؤال.</p>
+        <span class="go">افتح المنصة ←</span>
+      </a>
+
+      <a class="card" style="--c:#e11d48" href="./apps.html">
+        <span class="num">06</span>
+        <div class="head"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="M17 13.5v7M13.5 17h7"/></svg></span><span class="tag">أدوات</span></div>
+        <h3>تطبيقات وأدوات</h3>
+        <p>موازن معادلات، فاحص لسلسلة النشاط الكيميائي، بطاقات لأنواع التفاعلات، وقائمة بأفضل المواقع التعليمية للمراجعة.</p>
+        <span class="go">افتح الأدوات ←</span>
+      </a>
+    </section>
+
+    <section class="steps">
+      <h2>طريقة الاستخدام في الحصة (٤٥ دقيقة)</h2>
+      <ol>
+        <li><b>١</b><h4>العرض التقديمي</h4><p>١٠ دقائق للشرح والتصنيف مع أسئلة سريعة بين الشرائح.</p></li>
+        <li><b>٢</b><h4>فيديو المحاكاة</h4><p>٣ دقائق، وبعده اربط المشاهدة بالمعادلة الموزونة.</p></li>
+        <li><b>٣</b><h4>لعبة سباق التفاعلات</h4><p>١٠ دقائق في مجموعات، والنتيجة تحفّز الطلاب على المشاركة.</p></li>
+        <li><b>٤</b><h4>اختبار المنصة والواجب</h4><p>١٠ دقائق اختبار إلكتروني، وبعده الواجب من ملف التحضير.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <b>الأستاذ علي سليم محمد</b><br>
+    تحت إشراف الدكتور أحمد أبو الفضل<br>
+    أنواع التفاعلات الكيميائية · الصف الثالث الإعدادي · العلوم (كيمياء) · الفصل الدراسي الأول ٢٠٢٦ / ٢٠٢٧
+  </footer>
+</div>
+</body>
+</html>
